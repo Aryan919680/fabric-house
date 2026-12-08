@@ -1,0 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { garmentColorOptions, sizes, type GarmentColor, type Size } from "@/lib/catalog";
+export function VariantControls({ color, size, onColor, onSize }: { color: GarmentColor; size: Size; onColor: (v: GarmentColor) => void; onSize: (v: Size) => void }) {
+  return <div className="variant-controls"><div><span className="atelier-field-label">Color <b>{garmentColorOptions.find(c => c.id === color)?.label}</b></span><div className="atelier-color-options" role="group" aria-label="Choose garment color">{garmentColorOptions.map(c => <Button key={c.id} aria-label={c.label} aria-pressed={color === c.id} className="atelier-color-option" data-color-option={c.id} size="icon" variant="ghost" onClick={() => onColor(c.id)}><span className="atelier-color-swatch"/></Button>)}</div></div><div><span className="atelier-field-label">Size <b>{size}</b></span><div className="atelier-size-options" role="group" aria-label="Choose garment size">{sizes.map(s => <Button key={s} aria-pressed={size === s} className="atelier-size-option" variant="outline" onClick={() => onSize(s)}>{s}</Button>)}</div></div></div>;
+}
