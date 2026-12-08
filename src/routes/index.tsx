@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Threadline — Wear what feels like you" }, { name: "description", content: "Discover everyday clothing, shop blank garments and explore Threadline collections." }] }),
   component: Home,
 });
-const SLIDE_DURATION_MS = 2000;
+const SLIDE_DURATION_MS = 3000;
 const slides = [
   { image: campaign, alt: "Fashion model in a purple jacket and wide-leg green trousers against a forest green studio", label: "THE NEW SEASON / 01", title: ["Wear what", "feels like you."], text: "Everyday essentials. Endless ways to express yourself.", action: "Explore the collection", filter: "All pieces" as CategoryFilter, className: "original-campaign" },
   { image: garden, alt: "Garden Party fashion campaign", label: "THE EVERYDAY EDIT / 02", title: ["Good basics.", "Better your way."], text: "Easy silhouettes, thoughtful colors and a canvas for your style.", action: "Shop T-shirts", filter: "T-shirts" as CategoryFilter, className: "garden-campaign" },
