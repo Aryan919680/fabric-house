@@ -956,3 +956,136 @@ html { scroll-behavior: smooth; }
   .hero-visual[data-active="true"] img { transform: none !important; }
   .hero-visual[data-active="true"] { clip-path: none !important; }
 }
+
+/* THREADLINE / MOBILE IMAGE FRAMING
+ * Desktop campaigns keep their original overlay layout. On narrow screens,
+ * the photograph, campaign copy and controls each have their own space.
+ */
+@media (max-width: 767px) {
+  .home-hero {
+    --mobile-campaign-height: clamp(280px, 96vw, 450px);
+    display: block;
+    width: calc(100% - 20px);
+    height: auto;
+    min-height: 0;
+    padding-top: var(--mobile-campaign-height);
+    padding-bottom: 66px;
+    background: var(--palette-secondary);
+  }
+  .home-hero .hero-visual {
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--mobile-campaign-height);
+  }
+  .home-hero .hero-visual img {
+    inset: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: 73% center;
+    transform: none;
+    translate: none;
+    mask-image: none;
+  }
+  /* The landscape photos have subjects on the right; crop only the empty
+     horizontal scenery, not the vertical frame or the models. */
+  .home-hero .garden-campaign img { object-position: 79% center; }
+  .home-hero .hero-visual.layer-campaign {
+    background: linear-gradient(180deg, rgb(181 210 51), rgb(198 228 74));
+  }
+  .home-hero .hero-visual.layer-campaign img {
+    object-fit: contain;
+    object-position: center;
+  }
+  /* Keep the directional scene wipe, but remove the zoom that cuts off heads. */
+  .home-hero .hero-visual[data-active="true"]:not(.layer-campaign) img,
+  .home-hero .hero-visual.layer-campaign[data-active="true"] img {
+    animation: none;
+    transform: none;
+  }
+  .home-hero .hero-visual[data-previous="true"] img,
+  .home-hero .hero-visual.layer-campaign[data-previous="true"] img {
+    transform: none;
+  }
+  .home-hero .hero-visual .hero-shade {
+    background: linear-gradient(0deg, var(--palette-secondary), transparent 9%);
+  }
+  .home-hero .hero-light-sweep {
+    inset: 0 0 auto;
+    height: var(--mobile-campaign-height);
+  }
+  .home-hero .hero-content {
+    width: 100%;
+    margin: 0;
+    min-height: 252px;
+    padding: 18px clamp(16px, 5vw, 32px) 12px;
+  }
+  .home-hero .hero-kicker { font-size: .66rem; }
+  .home-hero .hero-content h1 {
+    font-size: clamp(2rem, 8.7vw, 3.65rem);
+    line-height: 1.04;
+    margin: 12px 0;
+    text-wrap: initial;
+  }
+  .home-hero .hero-content p { max-width: 34rem; font-size: .9rem; line-height: 1.45; margin-bottom: 17px; }
+  .home-hero .hero-scroll { display: none; }
+  .home-hero .hero-cta { min-height: 44px; max-width: 100%; padding: 10px 16px; gap: 12px; font-size: .82rem; }
+  .home-hero .hero-bottom { left: clamp(16px, 5vw, 32px); right: clamp(16px, 5vw, 32px); bottom: 12px; }
+  .home-hero .hero-controls { gap: 5px; }
+  .home-hero .hero-controls button { width: 44px; height: 44px; }
+  .home-hero .hero-counter { display: none; }
+  .home-hero .hero-dots { gap: 6px; }
+  .home-hero .hero-dots button { width: 23px; height: 44px; }
+  .home-hero .hero-dots button[aria-current="true"] { width: 34px; }
+
+  /* Portrait collection photos keep their full frame, with a caption below. */
+  .editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .editorial-banner { display: flex; flex-direction: column; aspect-ratio: auto; min-height: 0; }
+  .editorial-banner img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-width: 100%;
+    max-height: 500px;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    mask-image: none;
+    transform: none;
+    z-index: auto;
+  }
+  .editorial-banner::after { display: none; }
+  .editorial-copy { position: relative; inset: auto; padding: 22px clamp(16px, 5vw, 30px) 24px; background: var(--palette-secondary); }
+  .editorial-copy h3 { font-size: clamp(2rem, 7vw, 3rem); margin: 10px 0 15px; }
+  .editorial-copy button { min-height: 44px; padding: 7px 0; }
+}
+@media (max-width: 720px) {
+  /* The product picture and Quick Shop button no longer compete for space. */
+  .shop-product-image { display: grid; grid-template-rows: auto auto; aspect-ratio: auto; }
+  .product-visual-button { height: auto; aspect-ratio: 4 / 4.8; padding: 32px 8px 7px; grid-template: minmax(0,1fr) / minmax(0,1fr); }
+  .product-visual-button .atelier-garment-artboard { width: auto; height: 100%; max-width: 100%; min-height: 0; }
+  .quick-shop { position: relative; inset: auto; margin: 0 6px 6px; min-height: 40px; }
+  .category-tile { padding: 28px 8px 52px; grid-template: minmax(0,1fr) / minmax(0,1fr); }
+  .category-tile .atelier-garment-artboard { width: auto; height: 100%; max-width: 100%; min-height: 0; transform: none; }
+  .category-caption { gap: 3px; }
+  .category-caption strong { font-size: clamp(.86rem, 3.8vw, 1.1rem); }
+  .category-arrow { width: 28px; height: 28px; }
+  .product-swatches { gap: 8px; }
+  .product-swatches .mini-swatch { width: 20px; height: 20px; }
+  .studio-layout, .studio-layout > *, .quick-grid, .quick-grid > * { min-width: 0; }
+  .studio-preview .atelier-preview-stage { min-height: 0; aspect-ratio: 1 / 1.13; }
+  .studio-preview .atelier-garment-artboard { width: min(72%, 320px); }
+  .studio-preview .atelier-preview-topline { top: 16px; left: 16px; }
+  .studio-preview .atelier-preview-caption { bottom: 16px; left: 16px; right: 16px; }
+  .quick-preview { aspect-ratio: 1 / 1; max-height: 300px; }
+  .quick-preview .atelier-garment-artboard { width: min(66%, 190px); }
+}
+@media (max-width: 767px) and (hover: none) {
+  .category-tile:hover .atelier-garment-artboard,
+  .product-visual-button:hover .atelier-garment-artboard,
+  .editorial-banner:hover .editorial-copy h3 { transform: none; translate: none; }
+}
